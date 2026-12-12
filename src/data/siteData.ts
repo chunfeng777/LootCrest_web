@@ -10,116 +10,280 @@ export const COMPANY_INFO = {
   addressLine2: 'Casper, WY 82609, USA',
   fullAddress: '2240 E 12th Street, Suite 95, Casper, WY 82609, USA',
   jurisdiction: 'Wyoming, United States',
+  naicsSummary: 'Marketing Consulting · Digital Advertising · Corporate Event Management',
   copyrightYear: 2026,
 };
 
-export interface ServiceItem {
-  id: string;
-  number: string;
-  category: 'Advisory' | 'Growth' | 'Experiential';
-  title: string;
-  subtitle: string;
-  description: string;
-  deliverables: string[];
-  accent: string;
+export interface PracticeRoadmapPhase {
+  phase: string;
+  timeframe: string;
+  focus: string;
+  outputs: string[];
 }
 
-export const SERVICES: ServiceItem[] = [
+export interface PracticeArea {
+  id: string;
+  number: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  overview: string;
+  whoItIsFor: string[];
+  typicalTimeline: string;
+  primaryKPI: string;
+  deliverables: string[];
+  roadmap: PracticeRoadmapPhase[];
+  relatedCaseId: string;
+}
+
+export const PRACTICE_AREAS: PracticeArea[] = [
   {
-    id: 'strategic-consulting',
+    id: 'business-consulting',
     number: '01',
-    category: 'Advisory',
-    title: 'Strategic & Growth Consulting',
-    subtitle: 'Executive Advisory & Go-To-Market',
-    description:
-      'We partner with founders and executive teams to architect scalable business models, sharpen market positioning, and build disciplined go-to-market roadmaps.',
-    deliverables: [
-      'Go-to-Market (GTM) & Market Entry Strategy',
-      'Competitive Intelligence & Positioning Audits',
-      'Revenue Operations (RevOps) & Pricing Architecture',
-      'Quarterly Executive Growth Advisory',
+    tag: 'Advisory Practice',
+    title: 'Business & Go-To-Market Consulting',
+    subtitle: 'Market Research, Positioning & Commercial Roadmaps',
+    summary:
+      'We help executive teams validate new markets, refine pricing and packaging, sharpen competitive differentiation, and translate commercial targets into disciplined quarterly execution plans.',
+    overview:
+      'Sustainable commercial expansion starts with clarity. Our Business & Go-To-Market Consulting practice equips founders, CROs, and operating teams with primary buyer research, competitive benchmarks, pricing architecture, and executable market-entry playbooks—eliminating guesswork before capital is deployed into marketing or sales.',
+    whoItIsFor: [
+      'B2B companies launching a new product line or entering North American enterprise segments',
+      'Organizations experiencing stalled win rates or downward pricing pressure',
+      'Leadership teams preparing quarterly or annual commercial growth plans',
     ],
-    accent: 'from-[#E6C27A]/25 to-[#C69742]/5',
+    typicalTimeline: '4–8 Weeks / Quarterly Retainer',
+    primaryKPI: 'Market Penetration & Sales Velocity',
+    deliverables: [
+      'Market Entry & Competitive Landscape Reports',
+      'B2B Pricing, Packaging & Offer Architecture',
+      'Ideal Customer Profile (ICP) & Positioning Playbooks',
+      'Quarterly Go-To-Market & Revenue Operations Roadmaps',
+    ],
+    roadmap: [
+      {
+        phase: 'Discovery & Buyer Interviews',
+        timeframe: 'Weeks 1–2',
+        focus: 'Stakeholder alignment, historical funnel audit, and structured customer/prospect interviews.',
+        outputs: ['Commercial Diagnostic Memo', 'Win/Loss & Buyer Insight Synthesis'],
+      },
+      {
+        phase: 'Positioning & Pricing Model',
+        timeframe: 'Weeks 3–5',
+        focus: 'Competitive whitespace mapping, tiered packaging architecture, and core messaging matrix.',
+        outputs: ['ICP & Messaging Playbook', 'Pricing & Packaging Framework'],
+      },
+      {
+        phase: 'Execution Blueprint',
+        timeframe: 'Weeks 6–8',
+        focus: 'Channel budget modeling, quarterly OKR alignment, and executive handoff workshop.',
+        outputs: ['90-Day Go-To-Market Roadmap', 'Executive KPI Scorecard'],
+      },
+    ],
+    relatedCaseId: 'northstar-cloud',
   },
   {
     id: 'digital-marketing',
     number: '02',
-    category: 'Growth',
-    title: 'Digital Marketing & Performance',
-    subtitle: 'Full-Funnel Acquisition & Demand Gen',
-    description:
-      'Data-driven omnichannel campaigns engineered to lower customer acquisition costs, accelerate qualified pipeline, and compound measurable return on ad spend.',
-    deliverables: [
-      'Paid Media Management (Google, LinkedIn, Meta)',
-      'Technical SEO & High-Intent Content Engines',
-      'Conversion Rate Optimization (CRO) & Landing Funnels',
-      'B2B Account-Based Marketing (ABM)',
+    tag: 'Growth Practice',
+    title: 'Digital Marketing & Lead Generation',
+    subtitle: 'Paid Acquisition, Search & Conversion Optimization',
+    summary:
+      'Full-funnel digital marketing programs built to lower acquisition costs, generate qualified B2B sales pipeline, and provide clear monthly return-on-investment attribution.',
+    overview:
+      'Our Digital Marketing & Lead Generation practice manages high-intent acquisition programs across search, LinkedIn, Meta, and organic SEO. Rather than optimizing for vanity impressions, we connect ad accounts directly to your CRM so every campaign dollar is measured against qualified demos, pipeline value, and closed revenue.',
+    whoItIsFor: [
+      'B2B SaaS and service firms seeking predictable, sales-qualified lead flow',
+      'Consumer and retail brands scaling paid acquisition with disciplined ROAS targets',
+      'Marketing leaders needing a senior execution partner with transparent attribution',
     ],
-    accent: 'from-[#6366F1]/25 to-[#38BDF8]/5',
+    typicalTimeline: 'Ongoing Monthly Retainer',
+    primaryKPI: 'Qualified Pipeline & Blended ROAS',
+    deliverables: [
+      'Paid Search & Paid Social Management (Google, LinkedIn, Meta)',
+      'Technical SEO & High-Intent B2B Content Strategy',
+      'Landing Page Conversion Rate Optimization (CRO)',
+      'CRM Funnel Integration & Monthly Attribution Reporting',
+    ],
+    roadmap: [
+      {
+        phase: 'Tracking & Funnel Audit',
+        timeframe: 'Month 1 (Weeks 1–2)',
+        focus: 'Analytics verification, CRM pipeline mapping, keyword research, and conversion gap audit.',
+        outputs: ['Attribution & Tracking Architecture', 'Channel Spend Allocation Plan'],
+      },
+      {
+        phase: 'Campaign & Landing Launch',
+        timeframe: 'Month 1 (Weeks 3–4)',
+        focus: 'Deployment of segmented search/ABM campaigns, creative variants, and dedicated landing pages.',
+        outputs: ['Live Multi-Channel Ad Suites', 'High-Conversion Landing Pages'],
+      },
+      {
+        phase: 'Weekly Testing & Scale',
+        timeframe: 'Months 2+',
+        focus: 'Creative A/B sprints, bid optimization, SEO authority building, and executive ROI reviews.',
+        outputs: ['Live Executive BI Dashboard', 'Monthly Performance & Pipeline Review'],
+      },
+    ],
+    relatedCaseId: 'verve-consumer',
   },
   {
-    id: 'experiential-events',
+    id: 'corporate-events',
     number: '03',
-    category: 'Experiential',
-    title: 'Experiential Events & Activations',
-    subtitle: 'Executive Summits & Brand Production',
-    description:
-      'End-to-end creative direction and turnkey production for flagship corporate conferences, product launches, trade show pavilions, and private VIP forums.',
-    deliverables: [
-      'Corporate Summits & Executive Roundtables',
-      'Product Launch Experiences & Keynote Staging',
-      'Trade Show Booth Design & Logistics Management',
-      'Hybrid Broadcast & Live Audience Engagement',
+    tag: 'Experiential Practice',
+    title: 'Corporate Events & Trade Show Management',
+    subtitle: 'Executive Summits, Launches & Exhibition Production',
+    summary:
+      'Turnkey planning, spatial design, vendor coordination, and on-site management for corporate conferences, product unveils, executive roundtables, and national trade show pavilions.',
+    overview:
+      'In-person executive moments remain one of the highest-converting trust builders in B2B commerce. LootCrest handles every operational and creative layer of your live events—from venue sourcing, architectural booth design, and AV show-calling to pre-event attendee marketing and post-event CRM lead attribution.',
+    whoItIsFor: [
+      'Enterprises hosting annual user conferences, leadership summits, or partner forums',
+      'B2B and industrial brands exhibiting at major national trade shows',
+      'Organizations unveiling flagship products or hosting VIP client dinners',
     ],
-    accent: 'from-[#F59E0B]/25 to-[#EC4899]/5',
+    typicalTimeline: '8–16 Weeks per Production',
+    primaryKPI: 'Attendee Satisfaction & Event-Sourced Pipeline',
+    deliverables: [
+      'Annual Corporate Conferences & Executive Summits',
+      'Trade Show Booth Strategy, Design & On-Site Logistics',
+      'Product Launch Events & VIP Client Hospitality',
+      'Attendee Registration Campaigns & Sponsor Management',
+    ],
+    roadmap: [
+      {
+        phase: 'Concept, Venue & Budget',
+        timeframe: 'Weeks 1–4',
+        focus: 'Event narrative, venue/exhibition contracting, spatial floorplan, and vendor budget schedule.',
+        outputs: ['Master Production Schedule', 'Spatial & Stage Design Concept'],
+      },
+      {
+        phase: 'Registration & Buildout',
+        timeframe: 'Weeks 5–11',
+        focus: 'Attendee acquisition campaigns, speaker/sponsor coordination, booth fabrication, and AV specs.',
+        outputs: ['Event Microsite & Registration Flow', 'Complete Run-of-Show Playbook'],
+      },
+      {
+        phase: 'On-Site Execution & Follow-Up',
+        timeframe: 'Weeks 12–16',
+        focus: 'On-site show direction, live lead capture, media coverage, and post-event pipeline reporting.',
+        outputs: ['Turnkey Live Production', 'Post-Event ROI & Pipeline Debrief'],
+      },
+    ],
+    relatedCaseId: 'meridian-summit',
   },
   {
-    id: 'brand-creative',
+    id: 'brand-communications',
     number: '04',
-    category: 'Experiential',
-    title: 'Brand Identity & Creative Studio',
-    subtitle: 'Visual Systems & Digital Flagships',
-    description:
-      'Distinctive visual identities, architectural design systems, and bespoke digital flagship websites crafted to elevate brand authority and command market trust.',
-    deliverables: [
-      'Brand Architecture & Visual Identity Guidelines',
-      'High-Conversion UI/UX & Web Engineering',
-      'Executive Pitch Decks & Sales Enablement Kits',
-      'Motion Design & Commercial Brand Films',
+    tag: 'Brand Practice',
+    title: 'Brand Strategy & Corporate Communications',
+    subtitle: 'Visual Identity, Web Flagships & Public Relations',
+    summary:
+      'Cohesive brand architecture, high-trust corporate websites, executive sales collateral, and earned media communications that strengthen institutional credibility.',
+    overview:
+      'Decision-makers evaluate your credibility within seconds of encountering your website, pitch deck, or press coverage. Our Brand Strategy & Corporate Communications practice crafts authoritative visual identities, editorial B2B websites, sales enablement libraries, and earned industry PR programs that elevate enterprise trust.',
+    whoItIsFor: [
+      'Growing companies outgrowing an early-stage logo or fragmented website',
+      'Organizations preparing for enterprise sales expansion, M&A, or major launches',
+      'Executive teams seeking consistent sales collateral and credible trade press visibility',
     ],
-    accent: 'from-[#38BDF8]/25 to-[#818CF8]/5',
+    typicalTimeline: '6–10 Weeks / Project-Based',
+    primaryKPI: 'Brand Authority & Conversion Lift',
+    deliverables: [
+      'Corporate Visual Identity Systems & Brand Guidelines',
+      'B2B Website UX Architecture & Executive Copywriting',
+      'Sales Enablement Decks, Whitepapers & Case Books',
+      'Press Releases, Media Relations & Thought Leadership PR',
+    ],
+    roadmap: [
+      {
+        phase: 'Brand Audit & Narrative',
+        timeframe: 'Weeks 1–2',
+        focus: 'Visual and verbal audit, brand architecture definition, and executive voice guidelines.',
+        outputs: ['Brand Strategy Brief', 'Corporate Narrative & Tone Guide'],
+      },
+      {
+        phase: 'Identity & Digital System',
+        timeframe: 'Weeks 3–6',
+        focus: 'Logo & typography system, design tokens, B2B website UX/UI, and core collateral templates.',
+        outputs: ['Comprehensive Brand Book', 'High-Conversion Web Design System'],
+      },
+      {
+        phase: 'Rollout & Media Launch',
+        timeframe: 'Weeks 7–10',
+        focus: 'Web engineering launch, sales deck enablement, press kit distribution, and trade outreach.',
+        outputs: ['Live Corporate Website', 'Press Kit & Executive Launch Comms'],
+      },
+    ],
+    relatedCaseId: 'apex-industrial',
+  },
+];
+
+export interface IndustryItem {
+  id: string;
+  name: string;
+  detail: string;
+  typicalChallenges: string[];
+  recommendedPractices: string[];
+  representativeResult: string;
+}
+
+export const INDUSTRIES: IndustryItem[] = [
+  {
+    id: 'b2b-saas',
+    name: 'B2B SaaS & Enterprise Software',
+    detail: 'Go-to-market launches, LinkedIn ABM demand generation, and annual user conferences.',
+    typicalChallenges: [
+      'Long enterprise sales cycles with multiple technical and executive buyers',
+      'High cost-per-demo on generic paid search campaigns',
+    ],
+    recommendedPractices: ['Business & Go-To-Market Consulting', 'Digital Marketing & Lead Generation'],
+    representativeResult: '3.4× qualified enterprise pipeline growth within two quarters',
   },
   {
-    id: 'pr-partnerships',
-    number: '05',
-    category: 'Advisory',
-    title: 'PR, Comms & Partnerships',
-    subtitle: 'Reputation, Media & Strategic Alliances',
-    description:
-      'Amplifying category leadership through earned media placements, executive thought leadership, strategic co-marketing alliances, and vetted creator partnerships.',
-    deliverables: [
-      'Press Strategy & Tier-1 Industry Media Relations',
-      'Executive Thought Leadership & Ghostwriting',
-      'B2B Co-Marketing & Brand Partnership Structuring',
-      'Corporate Communications & Launch Narratives',
+    id: 'professional-services',
+    name: 'Professional & Advisory Services',
+    detail: 'Brand repositioning, thought leadership PR, and executive roundtable programs.',
+    typicalChallenges: [
+      'Differentiating firm expertise in crowded regional or national markets',
+      'Converting partner expertise into repeatable inbound corporate inquiries',
     ],
-    accent: 'from-[#A855F7]/25 to-[#E6C27A]/5',
+    recommendedPractices: ['Brand Strategy & Corporate Communications', 'Corporate Events & Trade Show Management'],
+    representativeResult: '40%+ increase in qualified C-suite inbound consultation requests',
   },
   {
-    id: 'analytics-automation',
-    number: '06',
-    category: 'Growth',
-    title: 'Data Analytics & Automation',
-    subtitle: 'Attribution, CRM & Lifecycle Systems',
-    description:
-      'Turning fragmented marketing data into executive clarity through unified attribution dashboards, automated CRM workflows, and high-retention customer journeys.',
-    deliverables: [
-      'Multi-Touch Attribution & Executive BI Dashboards',
-      'CRM Architecture (HubSpot, Salesforce, Klaviyo)',
-      'Automated Lifecycle & Lead Nurturing Sequences',
-      'Cohort Retention & LTV Optimization',
+    id: 'consumer-retail',
+    name: 'Consumer Goods & Modern Retail',
+    detail: 'Omnichannel performance marketing, retail launch events, and brand refreshes.',
+    typicalChallenges: [
+      'Rising digital acquisition costs across paid social channels',
+      'Aligning direct-to-consumer digital storefronts with wholesale retail expansion',
     ],
-    accent: 'from-[#10B981]/20 to-[#38BDF8]/5',
+    recommendedPractices: ['Digital Marketing & Lead Generation', 'Brand Strategy & Corporate Communications'],
+    representativeResult: '+184% YoY revenue growth with 4.2× blended ROAS',
+  },
+  {
+    id: 'industrial-logistics',
+    name: 'Industrial, Logistics & Manufacturing',
+    detail: 'National trade show pavilions, B2B digital modernization, and lead capture systems.',
+    typicalChallenges: [
+      'Outdated digital presence failing to reflect real-world operational scale',
+      'Unmeasured trade show budgets with slow post-expo sales follow-up',
+    ],
+    recommendedPractices: ['Corporate Events & Trade Show Management', 'Business & Go-To-Market Consulting'],
+    representativeResult: '$18.5M attributed pipeline across three national industry expos',
+  },
+  {
+    id: 'healthcare-life-sciences',
+    name: 'Healthcare & Life Sciences',
+    detail: 'Compliant corporate communications, symposium management, and stakeholder outreach.',
+    typicalChallenges: [
+      'Communicating complex clinical or operational value clearly to hospital and enterprise buyers',
+      'Executing high-precision medical conferences and advisory boards',
+    ],
+    recommendedPractices: ['Corporate Events & Trade Show Management', 'Brand Strategy & Corporate Communications'],
+    representativeResult: '96% delegate satisfaction across flagship executive symposiums',
   },
 ];
 
@@ -138,47 +302,47 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     id: 'project-based',
     badge: 'Fixed Scope',
-    title: 'Strategic Project Engagement',
-    billingType: 'Milestone-Based Commercial Agreement',
-    idealFor: 'Brand launches, market entry, or website transformations',
+    title: 'Milestone Project Agreement',
+    billingType: 'Fixed Fee · Milestone Invoicing',
+    idealFor: 'GTM consulting studies, brand refreshes, or website builds',
     description:
-      'Structured fixed-scope engagements with defined timelines, clear deliverables, and milestone invoicing tailored for pivotal corporate initiatives.',
+      'Clearly defined Statement of Work (SOW) with fixed deliverables, scheduled executive checkpoints, and transparent milestone billing.',
     features: [
-      'Dedicated Strategy Director & Creative Lead',
-      'Comprehensive Discovery & Market Audit',
-      'Defined 6–12 Week Delivery Roadmap',
-      'Full IP Ownership Transfer Upon Completion',
+      'Dedicated Engagement Director & Senior Specialists',
+      'Comprehensive Discovery & Stakeholder Audit',
+      'Defined 6–12 Week Delivery Schedule',
+      'Full Deliverable & IP Ownership Upon Completion',
     ],
   },
   {
     id: 'monthly-retainer',
     badge: 'Most Popular',
-    title: 'Integrated Growth Retainer',
-    billingType: 'Monthly Advisory & Execution Retainer',
-    idealFor: 'Scaling B2B, SaaS & consumer brands seeking continuous growth',
+    title: 'Monthly Growth Retainer',
+    billingType: 'Monthly Corporate Retainer',
+    idealFor: 'Organizations scaling ongoing digital acquisition & advisory',
     description:
-      'An embedded senior team operating as your fractional marketing, consulting, and analytics department with weekly sprint reporting and KPI accountability.',
+      'An embedded senior consulting and marketing team managing paid media, SEO, CRO, and executive strategy with transparent monthly KPI reporting.',
     features: [
-      'Cross-Functional Consulting + Performance Team',
-      'Always-On Paid Media, SEO & CRO Execution',
+      'Cross-Functional Advisory + Performance Marketing Team',
+      'Always-On Paid Search, LinkedIn ABM & SEO Execution',
       'Live Executive Attribution & Pipeline Dashboard',
-      'Bi-Weekly Strategy Reviews & Quarterly Planning',
+      'Bi-Weekly Sprint Reviews & Quarterly Planning',
     ],
     highlighted: true,
   },
   {
     id: 'event-production',
     badge: 'Turnkey Production',
-    title: 'Full-Scale Event & Activation',
-    billingType: 'Production Fee + Transparent Vendor Schedule',
-    idealFor: 'Annual summits, trade shows, and flagship product unveils',
+    title: 'Corporate Event & Trade Show Program',
+    billingType: 'Management Fee + Transparent Vendor Schedule',
+    idealFor: 'Executive summits, product launches & national exhibitions',
     description:
-      'End-to-end conceptualization, spatial design, vendor coordination, attendee marketing, and on-site show calling for unforgettable corporate events.',
+      'Complete end-to-end event management from venue sourcing and booth design to attendee marketing, AV show-calling, and post-event pipeline tracking.',
     features: [
-      'Venue Sourcing, Spatial & Stage Design',
-      'End-to-End Registration & Attendee Marketing',
-      'AV Production, Lighting & Run-of-Show Direction',
-      'Post-Event Media Kit & Pipeline Attribution',
+      'Venue Sourcing, Spatial & Exhibition Booth Design',
+      'Attendee Registration & Pre-Event Demand Campaigns',
+      'On-Site Production, AV Staging & Vendor Coordination',
+      'Post-Event Lead Attribution & Executive Debrief',
     ],
   },
 ];
@@ -186,168 +350,171 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
 export interface CaseStudy {
   id: string;
   clientType: string;
-  industry: string;
+  practiceTag: string;
+  practiceId: string;
   title: string;
   metric: string;
   metricLabel: string;
+  timeline: string;
   servicesUsed: string[];
   summary: string;
   challenge: string;
   solution: string;
   outcomes: string[];
-  gradient: string;
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'northstar-cloud',
-    clientType: 'Series B Enterprise SaaS',
-    industry: 'B2B Cloud Infrastructure',
-    title: 'Repositioning & Pipeline Acceleration for Enterprise Expansion',
+    clientType: 'Series B Enterprise Software Company',
+    practiceTag: 'Consulting + Digital Marketing',
+    practiceId: 'business-consulting',
+    title: 'Enterprise Go-To-Market Repositioning & Demand Generation',
     metric: '3.4×',
     metricLabel: 'Qualified Enterprise Pipeline',
-    servicesUsed: ['Strategic Consulting', 'Digital Marketing', 'Analytics & CRM'],
+    timeline: '6-Month Integrated Engagement',
+    servicesUsed: ['GTM Consulting', 'LinkedIn & Search ABM', 'CRM Attribution'],
     summary:
-      'Rebuilt go-to-market positioning, enterprise ABM campaigns, and HubSpot attribution architecture across North America.',
+      'Restructured commercial positioning, enterprise ABM campaigns, and CRM attribution across North America.',
     challenge:
-      'Following rapid mid-market traction, the client struggled to penetrate Fortune 1000 accounts due to fragmented messaging and unattributed ad spend.',
+      'After strong mid-market adoption, the company faced stalled enterprise win rates due to inconsistent messaging and unattributed marketing spend.',
     solution:
-      'LootCrest conducted 28 buyer interviews, redesigned the category narrative, launched LinkedIn + search ABM clusters, and deployed multi-touch pipeline attribution.',
+      'LootCrest interviewed 28 enterprise buyers, delivered a refreshed positioning playbook, launched segmented LinkedIn and search campaigns, and unified HubSpot pipeline reporting.',
     outcomes: [
-      '3.4× increase in sales-qualified enterprise opportunities within 2 quarters',
+      '3.4× increase in sales-qualified enterprise opportunities in two quarters',
       '38% reduction in blended Customer Acquisition Cost (CAC)',
-      '100% visibility from first-touch impression to closed-won ARR',
+      '100% marketing-to-revenue attribution across paid and organic channels',
     ],
-    gradient: 'from-[#E6C27A]/30 via-[#1E2438] to-[#0A0D16]',
   },
   {
     id: 'meridian-summit',
-    clientType: 'Global FinTech & Commerce Forum',
-    industry: 'Corporate Events & Activations',
-    title: 'Turnkey Production for a 1,200-Attendee Executive Leadership Summit',
+    clientType: 'National Commerce & FinTech Association',
+    practiceTag: 'Corporate Events + Brand Comms',
+    practiceId: 'corporate-events',
+    title: 'Turnkey Production for a 1,200-Delegate Executive Leadership Summit',
     metric: '96%',
     metricLabel: 'Attendee Satisfaction Score',
-    servicesUsed: ['Experiential Events', 'Brand Identity', 'PR & Comms'],
+    timeline: '14-Week Turnkey Production',
+    servicesUsed: ['Event Management', 'Brand Identity', 'Media Relations'],
     summary:
-      'Architected the visual identity, stage design, VIP hospitality, and omnichannel registration campaign for an annual flagship conference.',
+      'Delivered complete brand identity, keynote staging, sponsor pavilions, and delegate acquisition for an annual flagship conference.',
     challenge:
-      'The organizer needed to elevate a regional trade gathering into a premier national executive summit under a tight 14-week production window.',
+      'The association needed to scale a regional gathering into a premier national executive conference within a 14-week production timeline.',
     solution:
-      'We delivered unified architectural staging, a digital registration experience, executive speaker coaching, sponsor pavilions, and real-time press coverage.',
+      'We oversaw venue logistics, architectural stage design, omnichannel delegate registration, sponsor fulfillment, and trade press coordination.',
     outcomes: [
-      'Sold-out attendance of 1,240 C-suite and VP-level delegates',
-      '42% year-over-year growth in corporate sponsorship revenue',
-      '18 earned industry media features and 2.1M post-event impressions',
+      'Sold-out attendance of 1,240 C-suite and VP-level executives',
+      '42% year-over-year expansion in corporate sponsorship revenue',
+      '18 earned trade media placements and 2.1M post-event impressions',
     ],
-    gradient: 'from-[#6366F1]/35 via-[#181C30] to-[#0A0D16]',
   },
   {
     id: 'verve-consumer',
-    clientType: 'Direct-to-Consumer Wellness Brand',
-    industry: 'Modern Retail & E-Commerce',
-    title: 'Omnichannel Brand Refresh & High-Velocity Retail Launch',
+    clientType: 'Direct-to-Consumer Health & Retail Brand',
+    practiceTag: 'Digital Marketing + Brand Strategy',
+    practiceId: 'digital-marketing',
+    title: 'Brand Modernization & National Retail Launch Campaign',
     metric: '+184%',
     metricLabel: 'Year-over-Year Revenue Growth',
-    servicesUsed: ['Brand Studio', 'Digital Marketing', 'Lifecycle Automation'],
+    timeline: '12-Month Growth Retainer',
+    servicesUsed: ['Brand Strategy', 'Paid Media & CRO', 'PR Announcements'],
     summary:
-      'Elevated packaging, flagship web experience, paid social creative testing, and automated retention flows ahead of national retail rollout.',
+      'Modernized brand guidelines, rebuilt the digital storefront UX, and scaled paid acquisition ahead of nationwide retail expansion.',
     challenge:
-      'Rising acquisition costs and dated digital touchpoints were capping repeat purchase rates and slowing wholesale buyer conversations.',
+      'Rising media costs and an outdated web experience were constraining repeat customer orders and wholesale buyer conversion.',
     solution:
-      'LootCrest crafted a luxury minimalist visual system, rebuilt the storefront UX, instituted weekly creative testing sprints, and overhauled Klaviyo lifecycle flows.',
+      'LootCrest created a clean editorial identity system, redesigned product landing flows, implemented disciplined weekly creative testing, and coordinated trade press announcements.',
     outcomes: [
-      '+184% YoY revenue growth with 4.2× blended ROAS on scaled spend',
-      '+47% improvement in 90-day customer repeat purchase rate',
-      'Secured placement across 140+ specialty retail doors nationwide',
+      '+184% YoY revenue growth at 4.2× blended return on ad spend',
+      '+47% lift in 90-day customer repeat purchase rate',
+      'Expanded distribution into 140+ specialty retail locations',
     ],
-    gradient: 'from-[#38BDF8]/30 via-[#162235] to-[#0A0D16]',
   },
   {
     id: 'apex-industrial',
-    clientType: 'Advanced Manufacturing Group',
-    industry: 'B2B Industrial & Logistics',
-    title: 'Digital Modernization & Trade Show Lead Capture Ecosystem',
+    clientType: 'North American Manufacturing Group',
+    practiceTag: 'Trade Show Management + Consulting',
+    practiceId: 'brand-communications',
+    title: 'National Exhibition Pavilion & Digital Lead Capture Program',
     metric: '$18.5M',
     metricLabel: 'Attributed Trade Show Pipeline',
-    servicesUsed: ['Strategic Consulting', 'Experiential Events', 'Analytics'],
+    timeline: 'Multi-Expo Annual Program',
+    servicesUsed: ['Trade Show Production', 'GTM Advisory', 'Sales Collateral'],
     summary:
-      'Integrated physical trade show pavilion design with interactive digital demos and automated CRM follow-up sequences.',
+      'Redesigned modular exhibition booths paired with interactive ROI tools and automated post-show sales follow-up.',
     challenge:
-      'High annual trade show budgets were yielding inconsistent lead follow-up and zero visibility into downstream sales conversion.',
+      'Substantial annual exhibition budgets lacked structured pre-show outreach and reliable CRM follow-up after events closed.',
     solution:
-      'We redesigned the modular exhibition pavilion, built tablet-based ROI calculators integrated directly with Salesforce, and automated post-show executive briefings.',
+      'We engineered a modular 40×40 trade show pavilion, built digital ROI calculators synced directly with Salesforce, and executed pre-show VIP meeting campaigns.',
     outcomes: [
-      '$18.5M in qualified commercial pipeline generated across 3 major expos',
-      '4.8× faster sales follow-up speed (under 2 hours post-booth scan)',
-      'Adopted as the global exhibition playbook across 4 business units',
+      '$18.5M in qualified commercial pipeline across three major industry expos',
+      'Under 2-hour average sales follow-up speed after booth check-in',
+      'Adopted as the standardized exhibition playbook across four divisions',
     ],
-    gradient: 'from-[#C69742]/30 via-[#241E18] to-[#0A0D16]',
   },
 ];
 
 export const PROCESS_STEPS = [
   {
     step: '01',
-    title: 'Discovery & Audit',
+    title: 'Commercial Audit',
     duration: 'Weeks 1–2',
     description:
-      'Deep-dive commercial audit covering market positioning, historical funnel analytics, stakeholder alignment, and unit economics.',
+      'Structured review of market positioning, historical marketing performance, event calendars, and unit economics.',
   },
   {
     step: '02',
     title: 'Strategic Blueprint',
     duration: 'Weeks 3–4',
     description:
-      'We deliver an executive roadmap detailing target audiences, creative direction, channel architecture, event milestones, and KPIs.',
+      'Formal delivery of your GTM strategy, channel budget allocation, brand direction, or event production schedule.',
   },
   {
     step: '03',
-    title: 'Precision Execution',
-    duration: 'Ongoing Sprints',
+    title: 'Integrated Execution',
+    duration: 'Active Sprints',
     description:
-      'Our strategists, designers, media buyers, and event producers launch campaigns, brand assets, and live activations in synchronized sprints.',
+      'Dedicated consultants, performance marketers, designers, and event producers execute on schedule against clear milestones.',
   },
   {
     step: '04',
-    title: 'Attribution & Scale',
-    duration: 'Continuous',
+    title: 'Measurement & Scale',
+    duration: 'Ongoing',
     description:
-      'Live executive dashboards track pipeline impact, ROAS, and event ROI—compounding what works and eliminating wasted spend.',
+      'Monthly executive reporting ties every campaign and corporate event to pipeline contribution, ROI, and growth targets.',
   },
 ];
 
 export const FAQ_ITEMS = [
   {
-    question: 'What types of organizations does LootCrest LLC work with?',
+    question: 'What exact services does LootCrest LLC provide?',
     answer:
-      'LootCrest LLC serves B2B enterprises, venture-backed technology companies, modern consumer brands, and professional organizations across the United States and international markets.',
+      'LootCrest LLC is a B2B professional services firm operating across four integrated practices: Business & Go-To-Market Consulting, Digital Marketing & Lead Generation, Corporate Events & Trade Show Management, and Brand Strategy & Corporate Communications.',
   },
   {
-    question: 'How are consulting, marketing, and event engagements structured?',
+    question: 'How are engagements contracted and invoiced?',
     answer:
-      'Every client engagement begins with a formal Master Services Agreement (MSA) and Statement of Work (SOW). Depending on scope, we operate on fixed-milestone project agreements, monthly retainers, or turnkey event production schedules, billed via standard corporate ACH/wire invoicing.',
+      'All client work is governed by a formal Master Services Agreement (MSA) and Statement of Work (SOW). Clients are billed via standard corporate ACH or wire invoices on fixed milestone schedules, monthly retainers, or turnkey event production budgets.',
   },
   {
-    question: 'Can we engage LootCrest for a single discipline such as events or consulting?',
+    question: 'Can we engage LootCrest LLC for a single practice area?',
     answer:
-      'Yes. While many clients leverage our integrated model combining strategy, marketing, and experiential events, each practice area can be engaged independently to complement your internal team.',
+      'Yes. Clients frequently start with a focused engagement—such as a go-to-market consulting audit, a digital lead generation retainer, or an upcoming trade show—and expand into additional practices as needed.',
   },
   {
-    question: 'Where is LootCrest LLC headquartered and registered?',
+    question: 'Where is LootCrest LLC registered and operating?',
     answer:
-      'LootCrest LLC is a Wyoming Limited Liability Company with its registered and operating address at 2240 E 12th Street, Suite 95, Casper, WY 82609, USA. Our team works seamlessly with clients nationwide and remotely across time zones.',
+      'LootCrest LLC is a Wyoming Limited Liability Company with its registered and operating address at 2240 E 12th Street, Suite 95, Casper, WY 82609, USA. We serve B2B clients across the United States and internationally.',
   },
 ];
 
 export const MARQUEE_ITEMS = [
-  'Strategic Growth Consulting',
-  'Performance Marketing',
-  'Experiential Event Production',
-  'Brand Identity Systems',
-  'Executive Communications & PR',
-  'Marketing Automation & CRM',
-  'Go-To-Market Architecture',
-  'Trade Show Pavilions',
-  'Conversion Rate Optimization',
-  'B2B Revenue Operations',
+  'Business & Go-To-Market Consulting',
+  'Digital Marketing & Lead Generation',
+  'Corporate Events & Trade Shows',
+  'Brand Strategy & Communications',
+  'Executive Summits & Launches',
+  'B2B Paid Search & LinkedIn ABM',
+  'Market Research & Pricing Audits',
+  'Corporate Identity & Web UX',
 ];

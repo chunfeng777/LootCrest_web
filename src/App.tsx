@@ -1,58 +1,67 @@
-import React, { useEffect, useState } from 'react';
-import { AuroraCanvas } from './components/AuroraCanvas';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { EditorialBackdrop } from './components/EditorialBackdrop';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { ServicesSection } from './components/ServicesSection';
-import { EngagementModelsSection } from './components/EngagementModelsSection';
-import { CaseStudiesSection } from './components/CaseStudiesSection';
-import { ProcessAndAboutSection } from './components/ProcessAndAboutSection';
-import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { LegalModal, LegalDocType } from './components/LegalModal';
+import { RouterProvider, useRouter } from './router/RouterContext';
+import { HomePage } from './pages/HomePage';
+import { PracticesHubPage, PracticeDetailPage } from './pages/PracticesPage';
+import { IndustriesPage } from './pages/IndustriesPage';
+import { EngagementPage } from './pages/EngagementPage';
+import { CaseStudiesHubPage, CaseStudyDetailPage } from './pages/CaseStudiesPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { LegalPage } from './pages/LegalPage';
 
-export const App: React.FC = () => {
-  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+const PageSwitch: React.FC = () => {
+  const { path } = useRouter();
 
-  useEffect(() => {
-    const syncHash = () => {
-      if (window.location.hash === '#privacy') setLegalDoc('privacy');
-      else if (window.location.hash === '#terms') setLegalDoc('terms');
-    };
-    syncHash();
-    window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
-  }, []);
-
-  const handleCloseLegal = () => {
-    setLegalDoc(null);
-    if (window.location.hash === '#privacy' || window.location.hash === '#terms') {
-      window.history.replaceState(null, '', window.location.pathname);
+  const renderPage = () => {
+    if (path === '/') return <HomePage />;
+    if (path === '/practices') return <PracticesHubPage />;
+    if (path.startsWith('/practices/')) {
+      return <PracticeDetailPage practiceId={path.replace('/practices/', '')} />;
     }
+    if (path === '/industries') return <IndustriesPage />;
+    if (path === '/engagement') return <EngagementPage />;
+    if (path === '/work') return <CaseStudiesHubPage />;
+    if (path.startsWith('/work/')) {
+      return <CaseStudyDetailPage caseId={path.replace('/work/', '')} />;
+    }
+    if (path === '/about') return <AboutPage />;
+    if (path === '/contact') return <ContactPage />;
+    if (path === '/privacy') return <LegalPage docType="privacy" />;
+    if (path === '/terms') return <LegalPage docType="terms" />;
+    return <HomePage />;
   };
 
   return (
-    <div className="relative min-h-screen bg-[#05060A] text-slate-100">
-      {/* Interactive Aurora & Geometric Constellation Canvas */}
-      <AuroraCanvas />
+    <motion.main
+      key={path}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.14, ease: 'easeOut' }}
+      className="min-h-[80vh]"
+    >
+      {renderPage()}
+    </motion.main>
+  );
+};
 
-      {/* Subtle architectural dot-grid noise texture */}
-      <div className="noise-overlay pointer-events-none fixed inset-0 z-0 opacity-60" />
-
-      <div className="relative z-10">
-        <Navbar />
-        <main>
-          <HeroSection />
-          <ServicesSection />
-          <EngagementModelsSection />
-          <CaseStudiesSection />
-          <ProcessAndAboutSection />
-          <ContactSection />
-        </main>
-        <Footer onOpenLegal={setLegalDoc} />
+export const App: React.FC = () => {
+  return (
+    <RouterProvider>
+      <div className="relative min-h-screen bg-[#FAF9F6] text-[#0B132B]">
+        <EditorialBackdrop />
+        <div className="relative z-10 flex min-h-screen flex-col">
+          <Navbar />
+          <div className="flex-1">
+            <PageSwitch />
+          </div>
+          <Footer />
+        </div>
       </div>
-
-      <LegalModal docType={legalDoc} onClose={handleCloseLegal} />
-    </div>
+    </RouterProvider>
   );
 };
 

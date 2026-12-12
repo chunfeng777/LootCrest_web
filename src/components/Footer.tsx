@@ -1,30 +1,28 @@
 import React from 'react';
-import { COMPANY_INFO } from '../data/siteData';
+import { COMPANY_INFO, PRACTICE_AREAS } from '../data/siteData';
 import { LootCrestLogo } from './LootCrestLogo';
-import { LegalDocType } from './LegalModal';
+import { AppLink } from '../router/RouterContext';
 
-interface FooterProps {
-  onOpenLegal: (doc: LegalDocType) => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
+export const Footer: React.FC = () => {
   return (
-    <footer className="relative border-t border-white/10 bg-[#040509]">
+    <footer className="relative border-t border-white/10 bg-[#0B132B] text-white">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Brand & Legal Entity Block */}
+          {/* Brand & Registered Entity Block */}
           <div className="lg:col-span-5">
-            <LootCrestLogo size="md" showWordmark showTagline animated={false} />
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400">
-              {COMPANY_INFO.legalName} is a full-spectrum strategic consulting, digital marketing,
-              brand studio, and experiential event agency serving growth-oriented organizations
-              worldwide.
+            <AppLink to="/">
+              <LootCrestLogo size="md" variant="dark" showWordmark showTagline animated={false} />
+            </AppLink>
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-300">
+              {COMPANY_INFO.legalName} provides B2B commercial consulting, digital marketing &amp;
+              lead generation, corporate event &amp; trade show management, and executive brand
+              communications.
             </p>
             <div className="mt-6 space-y-1 text-xs text-slate-400">
-              <p className="font-semibold text-slate-200">{COMPANY_INFO.legalName}</p>
+              <p className="font-semibold text-white">{COMPANY_INFO.legalName}</p>
               <p>{COMPANY_INFO.addressLine1}</p>
               <p>{COMPANY_INFO.addressLine2}</p>
-              <p className="pt-1">
+              <p className="pt-1.5">
                 Email:{' '}
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
@@ -43,98 +41,75 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           {/* Navigation Columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
-                Capabilities
+              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C27A]">
+                Practices
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-                <li>
-                  <a href="#services" className="hover:text-[#E6C27A] transition-colors">
-                    Strategic Consulting
-                  </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-[#E6C27A] transition-colors">
-                    Digital Marketing
-                  </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-[#E6C27A] transition-colors">
-                    Experiential Events
-                  </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-[#E6C27A] transition-colors">
-                    Brand &amp; Creative
-                  </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-[#E6C27A] transition-colors">
-                    PR &amp; Analytics
-                  </a>
-                </li>
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+                {PRACTICE_AREAS.map((area) => (
+                  <li key={area.id}>
+                    <AppLink
+                      to={`/practices/${area.id}`}
+                      className="hover:text-white transition-colors"
+                    >
+                      {area.title.split('&')[0].trim()}
+                    </AppLink>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
-                Company
+              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C27A]">
+                Firm
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
-                  <a href="#engagement" className="hover:text-[#E6C27A] transition-colors">
+                  <AppLink to="/industries" className="hover:text-white transition-colors">
+                    Industries
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink to="/engagement" className="hover:text-white transition-colors">
                     Engagement Models
-                  </a>
+                  </AppLink>
                 </li>
                 <li>
-                  <a href="#work" className="hover:text-[#E6C27A] transition-colors">
-                    Case Highlights
-                  </a>
+                  <AppLink to="/work" className="hover:text-white transition-colors">
+                    Case Studies
+                  </AppLink>
                 </li>
                 <li>
-                  <a href="#process" className="hover:text-[#E6C27A] transition-colors">
-                    Methodology
-                  </a>
-                </li>
-                <li>
-                  <a href="#about" className="hover:text-[#E6C27A] transition-colors">
+                  <AppLink to="/about" className="hover:text-white transition-colors">
                     About Us
-                  </a>
+                  </AppLink>
                 </li>
                 <li>
-                  <a href="#contact" className="hover:text-[#E6C27A] transition-colors">
+                  <AppLink to="/contact" className="hover:text-white transition-colors">
                     Contact
-                  </a>
+                  </AppLink>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C27A]">
                 Compliance
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenLegal('privacy')}
-                    className="hover:text-[#E6C27A] transition-colors"
-                  >
+                  <AppLink to="/privacy" className="hover:text-white transition-colors">
                     Privacy Policy
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenLegal('terms')}
-                    className="hover:text-[#E6C27A] transition-colors"
-                  >
+                  <AppLink to="/terms" className="hover:text-white transition-colors">
                     Terms of Service
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="hover:text-[#E6C27A] transition-colors"
+                    className="hover:text-white transition-colors"
                   >
                     Corporate Inquiries
                   </a>
@@ -145,11 +120,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
           <p>
             &copy; {COMPANY_INFO.copyrightYear} {COMPANY_INFO.legalName}. All rights reserved.
           </p>
-          <p>{COMPANY_INFO.domain} · Registered in Wyoming, USA</p>
+          <p>
+            {COMPANY_INFO.domain} · {COMPANY_INFO.naicsSummary}
+          </p>
         </div>
       </div>
     </footer>
