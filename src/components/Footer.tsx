@@ -75,7 +75,7 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <AppLink to="/work" className="hover:text-white transition-colors">
-                    Case Studies
+                    Solutions &amp; Blueprints
                   </AppLink>
                 </li>
                 <li>

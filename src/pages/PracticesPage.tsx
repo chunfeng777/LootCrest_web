@@ -40,7 +40,7 @@ export const PracticesHubPage: React.FC = () => {
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
             Select any practice below to view its full scope, deliverables matrix, phased execution
-            roadmap, and representative client outcomes.
+            roadmap, and sample engagement blueprint.
           </p>
         </div>
 
@@ -283,7 +283,7 @@ export const PracticeDetailPage: React.FC<PracticeDetailPageProps> = ({ practice
               <div className="navy-card group flex flex-col justify-between gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C27A]">
-                    Related Case Study · {relatedCase.clientType}
+                    Sample Engagement Blueprint · {relatedCase.clientType}
                   </p>
                   <h3 className="mt-2 font-display text-2xl font-bold text-white group-hover:text-[#F2D492] transition-colors">
                     {relatedCase.title}
@@ -298,7 +298,7 @@ export const PracticeDetailPage: React.FC<PracticeDetailPageProps> = ({ practice
                     {relatedCase.metricLabel}
                   </div>
                   <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E6C27A]">
-                    <span>Read Case Study</span>
+                    <span>View Engagement Blueprint</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>

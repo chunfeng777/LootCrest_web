@@ -15,10 +15,10 @@ import { LootCrestLogo } from './LootCrestLogo';
 import { AppLink } from '../router/RouterContext';
 
 const STATS = [
-  { value: '$140M+', label: 'Client Commercial Pipeline Influenced' },
-  { value: '60+', label: 'B2B & Enterprise Engagements' },
-  { value: '98%', label: 'Client Retention Across Retainers' },
   { value: '4', label: 'Integrated B2B Practice Areas' },
+  { value: '100%', label: 'Senior-Led Engagement Delivery' },
+  { value: '< 24h', label: 'Direct Partner Response SLA' },
+  { value: 'MSA / SOW', label: 'Standardized U.S. Contracting' },
 ];
 
 export const HeroSection: React.FC = () => {

@@ -148,24 +148,24 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Featured Case Studies Band (Dark Midnight Navy) */}
+      {/* Featured Solution Blueprints Band (Dark Midnight Navy) */}
       <section className="bg-[#0B132B] py-20 text-white lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E6C27A]">
-                Representative Impact
+                Sample Engagement Scopes
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">
-                Selected{' '}
-                <span className="font-serif italic font-semibold text-[#F2D492]">Case Studies</span>
+                Engagement{' '}
+                <span className="font-serif italic font-semibold text-[#F2D492]">Blueprints</span>
               </h2>
             </div>
             <AppLink
               to="/work"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#E6C27A] hover:text-white"
             >
-              <span>All Case Studies</span>
+              <span>All Solution Blueprints</span>
               <ArrowRight className="h-4 w-4" />
             </AppLink>
           </div>
@@ -199,7 +199,7 @@ export const HomePage: React.FC = () => {
                       <p className="mt-3 text-sm text-slate-300">{study.summary}</p>
                     </div>
                     <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-[#E6C27A]">
-                      Read Full Case Study →
+                      Explore Engagement Blueprint →
                     </p>
                   </div>
                 </SpotlightCard>

@@ -11,18 +11,18 @@ export const CaseStudiesHubPage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#B88635]">
-            Client Outcomes
+            Sample Engagement Scopes
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#0B132B] sm:text-6xl">
-            Selected{' '}
+            Engagement{' '}
             <span className="font-serif italic font-semibold text-bronze-gradient">
-              Case Studies
+              Blueprints
             </span>
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
-            Explore how LootCrest LLC delivers measurable pipeline, revenue growth, and flagship
-            event performance across enterprise software, retail, industrial, and association
-            clients.
+            Explore how LootCrest LLC structures consulting, digital marketing, brand
+            modernization, and corporate event engagements for B2B software, retail, industrial,
+            and association clients.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export const CaseStudiesHubPage: React.FC = () => {
                           </span>
                         ))}
                       </div>
-                      <span className="text-xs font-semibold text-[#E6C27A]">Read Study →</span>
+                      <span className="text-xs font-semibold text-[#E6C27A]">View Blueprint →</span>
                     </div>
                   </div>
                 </SpotlightCard>
@@ -108,7 +108,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ caseId
           className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-600 hover:text-[#0B132B]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to All Case Studies</span>
+          <span>Back to All Blueprints</span>
         </AppLink>
 
         {/* Executive Case Header */}
@@ -157,7 +157,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ caseId
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           <div className="editorial-card rounded-3xl p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B88635]">
-              The Challenge
+              Typical Scenario &amp; Challenge
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-700">{study.challenge}</p>
           </div>
@@ -173,7 +173,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ caseId
         {/* Outcomes */}
         <div className="editorial-card mt-8 rounded-3xl p-8 sm:p-10">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B88635]">
-            Measured Commercial Outcomes
+            Core Deliverables &amp; Expected Outputs
           </p>
           <ul className="mt-5 space-y-3.5">
             {study.outcomes.map((item) => (
@@ -212,7 +212,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ caseId
           >
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                Next Case Study
+                Next Engagement Blueprint
               </p>
               <p className="mt-1 font-display text-lg font-bold text-[#0B132B] group-hover:text-[#9A6C22]">
                 {nextStudy.title}

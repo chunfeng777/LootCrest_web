@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Practices', to: '/practices', hasDropdown: true },
   { label: 'Industries', to: '/industries' },
   { label: 'Engagement', to: '/engagement' },
-  { label: 'Case Studies', to: '/work' },
+  { label: 'Solutions', to: '/work' },
   { label: 'About', to: '/about' },
 ];
 
